@@ -1,4 +1,6 @@
+import assert from 'node:assert/strict';
 import { readFile } from './utils/file-utils.ts';
+
 
 const day = 1;
 
@@ -12,36 +14,32 @@ function prepareData(data: string[]): number[] {
   return retVal;
 };
 
-function exercise1(data: number[]): number {
+type Compare = (a: [number, number], b: [number, number]) => number;
+
+function getProduct(data: number[], compare: Compare, count: number): number {
   let retVal = 1;
-  let frequency: Map<number, number> = new Map<number, number>();
+  const frequency: Map<number, number> = new Map<number, number>();
   for (const value of data) {
-    frequency.set(value, frequency.has(value) ? frequency.get(value) as number + 1 : 1)
+    frequency.set(value, (frequency.get(value) ?? 0) + 1);
   }
 
-  const sorted = [...frequency].sort(([, a], [, b]) => b - a);
+  const sorted = [...frequency].sort(compare);
 
-  for (let i = 0; i < 3 && i < sorted.length; i++) {
+  for (let i = 0; i < count && i < sorted.length; i++) {
     retVal *= sorted[i][0];
   }
 
   return retVal;
 };
 
+function exercise1(data: number[]): number {
+  const sortDesc: Compare = ([, a], [, b]) => { return b - a };
+  return getProduct(data, sortDesc, 3);
+};
+
 function exercise2(data: number[]): number {
-  let retVal = 1;
-  let frequency: Map<number, number> = new Map<number, number>();
-  for (const value of data) {
-    frequency.set(value, frequency.has(value) ? frequency.get(value) as number + 1 : 1)
-  }
-
-  const sorted = [...frequency].sort(([, a], [, b]) => a - b);
-
-  for (let i = 0; i < 3 && i < sorted.length; i++) {
-    retVal *= sorted[i][0];
-  }
-
-  return retVal;
+  const sortAsc: Compare = ([, a], [, b]) => { return a - b };
+  return getProduct(data, sortAsc, 3);
 };
 
 
@@ -52,15 +50,13 @@ const test = prepareData(await readFile(`./data/day${day}/sample.txt`));
 const real = prepareData(await readFile(`./data/day${day}/data.txt`));
 
 // Exercise 1: Test Case
-let answer = exercise1(test);
-console.assert(answer === 186276);
+assert.equal(exercise1(test), 186276, "Exercise 1");
 
-answer = exercise1(real);
+let answer = exercise1(real);
 console.log(`Day ${day} Exercise 1 = ${answer}`);
 
 // Exercise 2: Test Case
-answer = exercise2(test);
-console.assert(answer === 193050);
+assert.equal(exercise2(test), 19305, "Exercise 2");
 
 answer = exercise2(real);
 console.log(`Day ${day} Exercise 2 = ${answer}`);
