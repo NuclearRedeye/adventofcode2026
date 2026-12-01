@@ -21,7 +21,7 @@ node_modules: package.json
 
 # Execute a specific exercise.
 %.ts: node_modules
-	@node ./src/$@
+	@node --disable-warning=ExperimentalWarning --experimental-strip-types ./src/$@
 
 # Execute ALL exercises.
 start: $(SOURCES)
