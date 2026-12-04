@@ -106,10 +106,10 @@ let answer = exercise1(real);
 console.log(`Day ${day} Exercise 1 = ${answer}`);
 
 // Exercise 2: Test Case
-//assert.equal(exercise2(sample5), 1, "Exercise 2.1");
-//assert.equal(exercise2(sample6), 6, "Exercise 2.2");
-//assert.equal(exercise2(sample7), 5, "Exercise 2.3");
-//assert.equal(exercise2(sample8), 196, "Exercise 2.4");
+assert.equal(exercise2(sample5), 1, "Exercise 2.1");
+assert.equal(exercise2(sample6), 6, "Exercise 2.2");
+assert.equal(exercise2(sample7), 5, "Exercise 2.3");
+assert.equal(exercise2(sample8), 196, "Exercise 2.4");
 
 answer = exercise2(real);
 console.log(`Day ${day} Exercise 2 = ${answer}`);
